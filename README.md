@@ -17,6 +17,9 @@ ValidatePassword/
 ├── src/
 │   └── com/zerodaytrace/validatepassword/
 │       └── ValidatePasswordMain.java   # Entry point and validation logic
+├── build.gradle                        # Gradle build script (java + application plugins)
+├── settings.gradle                     # Gradle project name
+├── gradlew / gradlew.bat               # Pinned Gradle wrapper scripts
 └── ValidatePassword.iml                # IntelliJ IDEA module file
 ```
 
@@ -35,11 +38,35 @@ All three constants are defined at the top of the class, so the policy can be tu
 ## Requirements
 
 - Java Development Kit (JDK) 8 or later
-- Any IDE (the project includes an IntelliJ IDEA module file) or the command line — no external dependencies
+- No Gradle installation required — the bundled wrapper downloads its pinned distribution on first use
+- Any IDE (the project includes an IntelliJ IDEA module file) or the command line
 
 ## Building and Running
 
-### From the command line
+### With Gradle (recommended)
+
+The project ships with a pinned Gradle wrapper (Gradle 9.9.3), so no local Gradle installation is needed — every machine gets the exact same build tool:
+
+```bash
+cd ValidatePassword
+./gradlew build                                  # compiles and produces build/libs/ValidatePassword.jar
+./gradlew run                                    # runs the program (pipe input, e.g.: echo Passw0rd123 | ./gradlew run)
+java -jar build/libs/ValidatePassword.jar        # run the built jar directly
+```
+
+On Windows use `gradlew.bat` instead of `./gradlew`.
+
+#### Updating the Gradle version
+
+The wrapper is pinned to a specific release (currently **9.9.3**, released 2026-11-27). To upgrade, run:
+
+```bash
+./gradlew wrapper --gradle-version <version>
+```
+
+This rewrites `gradle/wrapper/gradle-wrapper.properties`; the next build downloads and uses the new distribution automatically. A global Gradle install is optional — if present, it should match the pinned version to keep builds reproducible.
+
+### From the command line (no build tool)
 
 ```bash
 cd ValidatePassword
