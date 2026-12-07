@@ -1,7 +1,68 @@
 package com.zerodaytrace.validatepassword;
 
-public class ValidatePasswordMain {
-    public static void main(String[] args) {
+import java.util.Scanner;
 
+public class ValidatePasswordMain {
+    private static final int MIN_LENGTH = 8;
+    private static final int MIN_DIGITS = 2;
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Welcome To The Simple Validator Password Program!");
+        System.out.println("************************************************* \n");
+
+        System.out.println("Please adhere to the following: ");
+
+        System.out.println("1. A password must have at least eight characters.");
+        System.out.println("2. A password must consist of only letters and digits.");
+        System.out.println("3. A password must contain at least two digits. \n");
+        System.out.print("Input a password: ");
+
+        String password = scanner.nextLine();
+
+        if (isPasswordValid(password)) {
+            System.out.println("Password is valid: " + password);
+        } else  {
+            System.out.println("Password is invalid: " + password);
+        }
+
+        scanner.close();
+    }
+
+    // Returns true if the password satisfies all three conditions
+    public static boolean isPasswordValid(String password) {
+        return isValidLength(password) && onlyLettersAndDigits(password) && hasAtLeastTwoDigits(password);
+    }
+
+    // First condition states that at least MIN_LENGTH characters
+    public static boolean isValidLength(String password) {
+        return password.length() >= MIN_LENGTH;
+    }
+
+    public static boolean onlyLettersAndDigits(String password) {
+        for (int i = 0; i < password.length(); i++) {
+            char c = password.charAt(i);
+            boolean isLetter = (c >= 'a' && c <= 'z' || (c >= 'A' && c <= 'Z'));
+
+            boolean isDigit = (c >= '0' && c <= '9');
+            if (!isLetter && !isDigit) {
+                return false;  // Invalid character found
+            }
+        }
+        return true;
+    }
+
+    // Third condition states that at least MIN_DIGITS digits
+    public static boolean hasAtLeastTwoDigits(String password) {
+        int digitCount = 0;
+
+        for (int i = 0; i < password.length(); i++) {
+            char c = password.charAt(i);
+            if (c >= '0' && c <= '9') {
+                digitCount++;
+            }
+        }
+        return digitCount >= MIN_DIGITS;
     }
 }
