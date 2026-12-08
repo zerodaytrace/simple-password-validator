@@ -4,7 +4,7 @@ A simple console program written in Java that checks whether a user-entered pass
 
 ## Overview
 
-The program prompts the user for a password and reports whether it is valid or invalid based on three conditions:
+The program prompts the user for a password and reports whether it is valid or invalid based on three conditions. If a password is invalid, the prompt repeats — up to **three attempts** (`MAX_ATTEMPTS`) — showing how many tries remain; after exhausting them, the program exits:
 
 1. **Length** — A password must have at least **eight characters**.
 2. **Character set** — A password may consist of only **letters and digits** (no spaces, symbols, etc.).
@@ -95,14 +95,23 @@ Input a password: Passw0rd123
 Password is valid: Passw0rd123
 ```
 
-Invalid example — `abc` fails all three rules (too short, and fewer than two digits):
+Invalid example — `abc` fails all three rules (too short, and fewer than two digits). The program reports the remaining attempts and prompts again:
 
 ```
 Input a password: abc
 Password is invalid: abc
+Attempts remaining: 2
+
+Input a password: xyz1
+Password is invalid: xyz1
+Attempts remaining: 1
+
+Input a password: bad
+Password is invalid: bad
+Too many invalid attempts. Goodbye!
 ```
 
 ## Notes
 
-- Input is read from standard input via `Scanner`; the program accepts one password per run.
+- Input is read from standard input via `Scanner`; the user gets up to three attempts (`MAX_ATTEMPTS`) to enter a valid password before the program exits.
 - The validator only enforces basic composition rules — for real-world use you would additionally want checks against common passwords, mixed case, symbols, and secure hashing before storage.
