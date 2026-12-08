@@ -5,6 +5,7 @@ import java.util.Scanner;
 public class ValidatePasswordMain {
     private static final int MIN_LENGTH = 8;
     private static final int MIN_DIGITS = 2;
+    private static final int MAX_ATTEMPTS = 3;
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -17,14 +18,27 @@ public class ValidatePasswordMain {
         System.out.println("1. A password must have at least eight characters.");
         System.out.println("2. A password must consist of only letters and digits.");
         System.out.println("3. A password must contain at least two digits. \n");
-        System.out.print("Input a password: ");
 
-        String password = scanner.nextLine();
+        int attempts = 0;
 
-        if (isPasswordValid(password)) {
-            System.out.println("Password is valid: " + password);
-        } else  {
-            System.out.println("Password is invalid: " + password);
+        while (attempts < MAX_ATTEMPTS) {
+            System.out.print("Input a password: ");
+            String password = scanner.nextLine();
+            attempts++;
+
+            if (isPasswordValid(password)) {
+                System.out.println("Password is valid: " + password);
+                return;  
+            } else {
+                int remainingAttempts = MAX_ATTEMPTS - attempts;
+                if (remainingAttempts > 0) {
+                    System.out.println("Password is invalid: " + password);
+                    System.out.println("Attempts remaining: " + remainingAttempts + "\n");
+                } else {
+                    System.out.println("Password is invalid: " + password);
+                    System.out.println("Too many invalid attempts. Goodbye!");
+                }
+            }
         }
 
         scanner.close();
