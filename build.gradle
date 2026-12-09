@@ -9,12 +9,31 @@ repositories {
 
 // The project keeps its sources under src/ (IntelliJ layout) instead of the
 // Gradle default src/main/java, so point the source set at src/.
+// Tests live under the top-level test/ directory. Note: they cannot go in
+// src/test/java because the whole src/ tree is registered as a main source
+// dir (IntelliJ layout), which would pick up test files as production code.
 sourceSets {
     main {
         java {
             srcDirs = ['src']
         }
     }
+    test {
+        java {
+            srcDirs = ['test']
+        }
+    }
+}
+
+dependencies {
+    // JUnit 5.11.x is the latest line that runs on Java 8, matching
+    // sourceCompatibility above.
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
 }
 
 application {
