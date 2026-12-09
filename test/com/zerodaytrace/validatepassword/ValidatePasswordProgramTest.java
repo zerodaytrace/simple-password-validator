@@ -52,6 +52,7 @@ class ValidatePasswordProgramTest {
 
         assertEquals(0, result.exitCode, result.output);
         assertTrue(result.output.contains("Password is valid."), result.output);
+        assertFalse(result.output.contains("Exception"), result.output);
     }
 
     @Test
@@ -60,6 +61,7 @@ class ValidatePasswordProgramTest {
 
         assertEquals(0, result.exitCode, result.output);
         assertTrue(result.output.contains("Password is valid."), result.output);
+        assertFalse(result.output.contains("Exception"), result.output);
     }
 
     @Test
@@ -78,6 +80,7 @@ class ValidatePasswordProgramTest {
         assertEquals(1, result.exitCode, result.output);
         assertTrue(result.output.contains("Too many invalid attempts. Goodbye!"), result.output);
         assertFalse(result.output.contains("No input received"), result.output);
+        assertFalse(result.output.contains("Exception"), result.output);
     }
 
     private ProgramResult runProgram(String stdin) throws Exception {
@@ -86,7 +89,8 @@ class ValidatePasswordProgramTest {
                 .getCodeSource().getLocation().toURI()).toString();
         File outputFile = tempDir.resolve("output.txt").toFile();
 
-        Process process = new ProcessBuilder(java, "-cp", classpath, ValidatePasswordMain.class.getName())
+        // JDK 22-24 return a Console even for piped stdin; force the java.base provider so the Scanner path is exercised.
+        Process process = new ProcessBuilder(java, "-Djdk.console=java.base", "-cp", classpath, ValidatePasswordMain.class.getName())
                 .redirectErrorStream(true)
                 .redirectOutput(outputFile)
                 .start();
