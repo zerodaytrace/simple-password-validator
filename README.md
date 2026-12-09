@@ -17,6 +17,9 @@ ValidatePassword/
 ├── src/
 │   └── com/zerodaytrace/validatepassword/
 │       └── ValidatePasswordMain.java   # Entry point and validation logic
+├── test/
+│   └── com/zerodaytrace/validatepassword/
+│       └── ValidatePasswordTest.java   # JUnit 5 unit tests for the validation methods
 ├── build.gradle                        # Gradle build script (java + application plugins)
 ├── settings.gradle                     # Gradle project name
 ├── gradlew / gradlew.bat               # Pinned Gradle wrapper scripts
@@ -80,6 +83,24 @@ java -cp out com.zerodaytrace.validatepassword.ValidatePasswordMain
 2. Run `ValidatePasswordMain`.
 3. Enter a password at the prompt.
 
+## Testing
+
+The three validation methods are covered by **JUnit 5** unit tests (23 test cases, including boundary checks around the minimum length and digit count). Tests live under a top-level `test/` directory because the whole `src/` tree is registered as a main source set.
+
+```bash
+cd ValidatePassword
+./gradlew test        # runs the full suite; reports land in build/reports/tests/test/index.html
+```
+
+The framework is declared in `build.gradle`:
+
+| Dependency | Version | Why this version |
+| --- | --- | --- |
+| `org.junit.jupiter:junit-jupiter` | 5.11.4 | Latest JUnit 5 line that runs on JDK 8, matching the project's compatibility target |
+| `org.junit.platform:junit-platform-launcher` | 1.11.4 | Required by Gradle to launch the test JVM |
+
+No production code changes are needed to run tests — each check is a public static method and can be called directly from a test.
+
 ## Example Session
 
 ```
@@ -115,3 +136,4 @@ Too many invalid attempts. Goodbye!
 
 - Input is read from standard input via `Scanner`; the user gets up to three attempts (`MAX_ATTEMPTS`) to enter a valid password before the program exits.
 - The validator only enforces basic composition rules — for real-world use you would additionally want checks against common passwords, mixed case, symbols, and secure hashing before storage.
+- Validation behavior is pinned by the JUnit 5 suite: see `test/` for exact cases (e.g., non-ASCII letters are rejected because character checks use manual range comparisons).
