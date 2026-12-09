@@ -6,6 +6,7 @@ public class ValidatePasswordMain {
     private static final int MIN_LENGTH = 8;
     private static final int MIN_DIGITS = 2;
     private static final int MAX_ATTEMPTS = 3;
+    private static final int EXIT_TOO_MANY_ATTEMPTS = 1;
     private static final int EXIT_NO_INPUT = 2;
 
     public static void main(String[] args) {
@@ -47,6 +48,7 @@ public class ValidatePasswordMain {
         }
 
         scanner.close();
+        System.exit(EXIT_TOO_MANY_ATTEMPTS);
     }
 
     private static String readPassword(Scanner scanner) {

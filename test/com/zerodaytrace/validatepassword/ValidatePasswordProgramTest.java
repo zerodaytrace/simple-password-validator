@@ -62,6 +62,24 @@ class ValidatePasswordProgramTest {
         assertTrue(result.output.contains("Password is valid."), result.output);
     }
 
+    @Test
+    void exitsWithCode1AfterThreeInvalidAttempts() throws Exception {
+        ProgramResult result = runProgram("a\nb\nc\n");
+
+        assertEquals(1, result.exitCode, result.output);
+        assertTrue(result.output.contains("Too many invalid attempts. Goodbye!"), result.output);
+        assertFalse(result.output.contains("Exception"), result.output);
+    }
+
+    @Test
+    void emptyLinesCountAsInvalidAttemptsNotEndOfInput() throws Exception {
+        ProgramResult result = runProgram("\n\n\n");
+
+        assertEquals(1, result.exitCode, result.output);
+        assertTrue(result.output.contains("Too many invalid attempts. Goodbye!"), result.output);
+        assertFalse(result.output.contains("No input received"), result.output);
+    }
+
     private ProgramResult runProgram(String stdin) throws Exception {
         String java = Paths.get(System.getProperty("java.home"), "bin", "java").toString();
         String classpath = Paths.get(ValidatePasswordMain.class.getProtectionDomain()
