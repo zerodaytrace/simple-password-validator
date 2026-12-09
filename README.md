@@ -19,7 +19,8 @@ ValidatePassword/
 │       └── ValidatePasswordMain.java   # Entry point and validation logic
 ├── test/
 │   └── com/zerodaytrace/validatepassword/
-│       └── ValidatePasswordTest.java   # JUnit 5 unit tests for the validation methods
+│       ├── ValidatePasswordTest.java          # JUnit 5 unit tests for the validation methods
+│       └── ValidatePasswordProgramTest.java   # End-to-end tests that run the program and check exit codes
 ├── build.gradle                        # Gradle build script (java + application plugins)
 ├── settings.gradle                     # Gradle project name
 ├── gradlew / gradlew.bat               # Pinned Gradle wrapper scripts
@@ -85,7 +86,7 @@ java -cp out com.zerodaytrace.validatepassword.ValidatePasswordMain
 
 ## Testing
 
-The three validation methods are covered by **JUnit 5** unit tests (23 test cases, including boundary checks around the minimum length and digit count). Tests live under a top-level `test/` directory because the whole `src/` tree is registered as a main source set.
+The three validation methods are covered by **JUnit 5** unit tests (23 test cases, including boundary checks around the minimum length and digit count). Six end-to-end tests also run the program in a separate JVM with piped input and check its exit code and output. Tests live under a top-level `test/` directory because the whole `src/` tree is registered as a main source set.
 
 ```bash
 cd ValidatePassword
@@ -130,6 +131,20 @@ Attempts remaining: 1
 Input a password: bad
 Password is invalid: bad
 Too many invalid attempts. Goodbye!
+```
+
+## Exit Codes
+
+| Code | Meaning |
+| --- | --- |
+| `0` | A valid password was entered |
+| `1` | All three attempts were used without a valid password |
+| `2` | Input ended (end of a pipe, or Ctrl-D at the prompt) before a valid password was entered |
+
+This makes the program usable from scripts, for example:
+
+```bash
+echo Passw0rd123 | java -jar build/libs/ValidatePassword.jar && echo accepted
 ```
 
 ## Notes
