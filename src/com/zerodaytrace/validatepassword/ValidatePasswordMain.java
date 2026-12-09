@@ -6,6 +6,7 @@ public class ValidatePasswordMain {
     private static final int MIN_LENGTH = 8;
     private static final int MIN_DIGITS = 2;
     private static final int MAX_ATTEMPTS = 3;
+    private static final int EXIT_NO_INPUT = 2;
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -23,6 +24,11 @@ public class ValidatePasswordMain {
 
         while (attempts < MAX_ATTEMPTS) {
             String password = readPassword(scanner);
+            if (password == null) {
+                System.out.println();
+                System.out.println("No input received. Exiting.");
+                System.exit(EXIT_NO_INPUT);
+            }
             attempts++;
 
             if (isPasswordValid(password)) {
@@ -47,10 +53,10 @@ public class ValidatePasswordMain {
         java.io.Console console = System.console();
         if (console != null) {
             char[] chars = console.readPassword("Input a password: ");
-            return chars == null ? "" : new String(chars);
+            return chars == null ? null : new String(chars);
         }
         System.out.print("Input a password: ");
-        return scanner.nextLine();
+        return scanner.hasNextLine() ? scanner.nextLine() : null;
     }
 
     // Returns true if the password satisfies all three conditions
