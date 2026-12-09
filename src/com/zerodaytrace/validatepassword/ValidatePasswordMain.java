@@ -22,26 +22,35 @@ public class ValidatePasswordMain {
         int attempts = 0;
 
         while (attempts < MAX_ATTEMPTS) {
-            System.out.print("Input a password: ");
-            String password = scanner.nextLine();
+            String password = readPassword(scanner);
             attempts++;
 
             if (isPasswordValid(password)) {
-                System.out.println("Password is valid: " + password);
+                System.out.println("Password is valid.");
                 return;  
             } else {
                 int remainingAttempts = MAX_ATTEMPTS - attempts;
                 if (remainingAttempts > 0) {
-                    System.out.println("Password is invalid: " + password);
+                    System.out.println("Password is invalid.");
                     System.out.println("Attempts remaining: " + remainingAttempts + "\n");
                 } else {
-                    System.out.println("Password is invalid: " + password);
+                    System.out.println("Password is invalid.");
                     System.out.println("Too many invalid attempts. Goodbye!");
                 }
             }
         }
 
         scanner.close();
+    }
+
+    private static String readPassword(Scanner scanner) {
+        java.io.Console console = System.console();
+        if (console != null) {
+            char[] chars = console.readPassword("Input a password: ");
+            return chars == null ? "" : new String(chars);
+        }
+        System.out.print("Input a password: ");
+        return scanner.nextLine();
     }
 
     // Returns true if the password satisfies all three conditions
