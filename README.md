@@ -53,11 +53,11 @@ The project ships with a pinned Gradle wrapper (Gradle 9.9.3), so no local Gradl
 ```bash
 cd ValidatePassword
 ./gradlew build                                  # compiles and produces build/libs/ValidatePassword.jar
-./gradlew run                                    # runs the program (pipe input, e.g.: echo Passw0rd123 | ./gradlew run)
-java -jar build/libs/ValidatePassword.jar        # run the built jar directly
+java -jar build/libs/ValidatePassword.jar        # runs interactively — input is masked in a real terminal
+echo Passw0rd123 | java -jar build/libs/ValidatePassword.jar   # scripted/piped input (uses the plain fallback)
 ```
 
-On Windows use `gradlew.bat` instead of `./gradlew`.
+> **Note:** Gradle's `run` task does not forward standard input to the application, so it cannot be used for interactive or piped entry — run the built jar directly instead. On Windows use `gradlew.bat build` / `java -jar ...`.
 
 #### Updating the Gradle version
 
