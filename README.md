@@ -104,32 +104,36 @@ No production code changes are needed to run tests — each check is a public st
 
 ## Example Session
 
+The program never echoes the password — in a real terminal it reads input with `Console.readPassword()`, so typing stays hidden, and all messages refer to the password only as valid/invalid:
+
 ```
 Welcome To The Simple Validator Password Program!
-*************************************************
+************************************************* 
 
-Please adhere to the following:
+Please adhere to the following: 
 1. A password must have at least eight characters.
 2. A password must consist of only letters and digits.
-3. A password must contain at least two digits.
+3. A password must contain at least two digits. 
 
-Input a password: Passw0rd123
-Password is valid: Passw0rd123
+Input a password: ********
+Password is valid.
 ```
+
+(The `*` marks only stand in for the hidden input — nothing is actually echoed to the screen.)
 
 Invalid example — `abc` fails all three rules (too short, and fewer than two digits). The program reports the remaining attempts and prompts again:
 
 ```
-Input a password: abc
-Password is invalid: abc
+Input a password: ***
+Password is invalid.
 Attempts remaining: 2
 
-Input a password: xyz1
-Password is invalid: xyz1
+Input a password: ****
+Password is invalid.
 Attempts remaining: 1
 
-Input a password: bad
-Password is invalid: bad
+Input a password: ***
+Password is invalid.
 Too many invalid attempts. Goodbye!
 ```
 
