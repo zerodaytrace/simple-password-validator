@@ -10,17 +10,21 @@ The program prompts the user for a password and reports whether it is valid or i
 2. **Character set** — A password may consist of only **letters and digits** (no spaces, symbols, etc.).
 3. **Digits** — A password must contain at least **two digits**.
 
+The program also reports an estimated password **strength** for valid passwords, using entropy in bits (pool size from character variety × effective length). Repeated characters (`aaa`) and sequential patterns (`abcd`, `1234`) reduce effective length. Bands: WEAK < 36 bits ≤ MEDIUM < 60 bits ≤ STRONG.
+
 ## Project Structure
 
 ```
 ValidatePassword/
 ├── src/
 │   └── com/zerodaytrace/validatepassword/
-│       └── ValidatePasswordMain.java   # Entry point and validation logic
+│       ├── PasswordStrength.java        # Entropy-based strength scoring (weak/medium/strong)
+│       └── ValidatePasswordMain.java    # Entry point and validation logic
 ├── test/
 │   └── com/zerodaytrace/validatepassword/
-│       ├── ValidatePasswordTest.java          # JUnit 5 unit tests for the validation methods
-│       └── ValidatePasswordProgramTest.java   # End-to-end tests that run the program and check exit codes
+│       ├── PasswordStrengthTest.java           # Unit tests for the entropy strength scorer
+│       ├── ValidatePasswordTest.java            # JUnit 5 unit tests for the validation methods
+│       └── ValidatePasswordProgramTest.java     # End-to-end tests that run the program and check exit codes
 ├── build.gradle                        # Gradle build script (java + application plugins)
 ├── settings.gradle                     # Gradle project name
 ├── gradlew / gradlew.bat               # Pinned Gradle wrapper scripts
@@ -117,6 +121,7 @@ Please adhere to the following:
 
 Input a password: ********
 Password is valid.
+Password strength: MEDIUM (~54 bits)
 ```
 
 (The `*` marks only stand in for the hidden input — nothing is actually echoed to the screen.)
