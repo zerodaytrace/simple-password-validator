@@ -52,6 +52,7 @@ class ValidatePasswordProgramTest {
 
         assertEquals(0, result.exitCode, result.output);
         assertTrue(result.output.contains("Password is valid."), result.output);
+        assertTrue(result.output.contains("Password strength: MEDIUM"), result.output);
         assertFalse(result.output.contains("Exception"), result.output);
     }
 

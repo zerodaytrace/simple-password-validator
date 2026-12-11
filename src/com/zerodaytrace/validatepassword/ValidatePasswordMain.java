@@ -34,7 +34,10 @@ public class ValidatePasswordMain {
 
             if (isPasswordValid(password)) {
                 System.out.println("Password is valid.");
-                return;  
+                PasswordStrength.Strength strength = PasswordStrength.score(password);
+                double bits = PasswordStrength.estimateEntropyBits(password);
+                System.out.printf("Password strength: %s (~%.0f bits)%n", strength, bits);
+                return;
             } else {
                 int remainingAttempts = MAX_ATTEMPTS - attempts;
                 if (remainingAttempts > 0) {
